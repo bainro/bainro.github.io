@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="en" style="overflow-y:visible !important;">
 <head>
-  	<title>Robert Bain Portfolio</title>
+	<title>Robert Bain | Computer Vision, Robotics and Neurotechnology</title>
   	<meta charset="utf-8">
-  	<meta name="description" content="Robert Bain is a computer vision and software engineer with an M.S. in Artificial Intelligence. His work spans deep learning, robotics, semiconductor microfabrication, and custom electronics.">
+	<meta name="description" content="Robert Bain is a computer vision and machine learning engineer in Eugene, Oregon. His work spans robotics, embedded AI, neural recording and scientific instrumentation.">
+	<link rel="canonical" href="https://rkbain.com/">
   	<meta name="viewport" content="width=device-width, initial-scale=1.0">
   	<meta name="author" content="Robert Bain">
   	<link rel="stylesheet" href="./css/styles.css">
@@ -54,7 +55,35 @@
             left: -20%;
         }
 	*/
-        /* .flex-project-inf {opacity:0;} */
+        #bio-1 { max-width: 48rem; font-size: 1.05rem; line-height: 1.55; }
+        #bio-1 h1 { font-size: 1.8rem; margin: .3em 0; }
+        #bio-1 p { margin: .65em 0; }
+        #projects .projects-title {
+            text-align: center;
+            font-weight: normal;
+            font-size: 2em;
+            padding-top: .75em;
+            margin-bottom: 0;
+        }
+        #projects #neural-recording p, #projects #real-time-robotics p { text-align: left; }
+        #projects #neural-recording a, #projects #pairwise-learning a, #projects #neuroimaging a { text-decoration: underline; }
+        .technical-skills {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+            gap: 1rem;
+            max-width: 70rem;
+            margin: 0 auto;
+            padding: 0 1rem;
+            text-align: left;
+            font: 1rem/1.55 Montserrat, sans-serif;
+        }
+        .technical-skills > div { padding: 1rem; background: white; border: 1px solid #ddd; border-radius: 10px; }
+        .technical-skills dt { font-weight: bold; }
+        .technical-skills dd { margin: .25rem 0 0; }
+        @media screen and (min-width: 1030px) {
+            #projects .projects-title { color: white; font-weight: 800; padding-top: 2.55em; letter-spacing: .16em; }
+            #projects #neural-recording a, #projects #pairwise-learning a, #projects #neuroimaging a { color: #b3c5ff; }
+        }
         </style>
 </head>
 
@@ -63,7 +92,7 @@
 	<div id="myNav" class="overlay">
   		<a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
   		<div class="overlay-content">
-    		<a href="#home" onclick="closeNav()">Home</a>
+			<a href="./" onclick="closeNav()">Home</a>
     		<a href="#about" onclick="closeNav()">About</a>
     		<a href="#skills" onclick="closeNav()">Skills</a>
     		<a href="#projects" onclick="closeNav()">Projects</a>
@@ -88,10 +117,12 @@
 	<div class="about-me" id="about">
                 <iframe src="./neurons.html" id="dynamic-neurons"></iframe>
 		<div id="bio-1" class="biography">
-			Hi! My name is Robert Bain. I'm a computer vision and software engineer with an M.S. in Artificial Intelligence. My work spans deep learning, robotics, semiconductor microfabrication, and custom electronics.
-			<span id="bio-span"></span>
+			<h1>Robert Bain</h1>
+			<p>I build computer vision, robotics and neural recording systems. My work combines hands-on experimental neuroscience and device fabrication with real-time perception and embedded AI.</p>
+			<p>I completed an M.S. in Neurobiology and Behavior at UC Irvine in September 2026. My graduate research in Bruce McNaughton's lab ended in 2026. I also hold an M.S. in Artificial Intelligence and a B.S. in Biology with a Chemistry minor from Oregon State University.</p>
+			<p>I'm based in Eugene, Oregon, and interested in engineering roles in surgical robotics, image-guided surgery, medical devices and neurotechnology.</p>
 		</div>
-		<img id="scar-boi" src="./images/selfie.jpg" title="That's me!" alt="A picture of an average looking caucasian male" class="selfie" tabindex="0">
+		<img id="scar-boi" src="./images/selfie.jpg" alt="Robert Bain" class="selfie" tabindex="0">
 		<!--<div id="bio-2" class="biography">
 			At my foundation I am a scientist, educator, and humanist.
 		</div>-->
@@ -102,12 +133,22 @@
 	    <canvas id='canvas1' style="position: fixed; z-index: -5; top: 0; background: url(../andromeda_cut2.jpg); background-attachment: fixed; background-position: center; background-repeat: no-repeat; background-size: cover;">
 	    </canvas>
 	    <div id="projects">
-		<h1>Personal Projects:</h1>
-		<p style="text-align: center !important;" id="resume-github-p"><a href="./resume.pdf" target="_blank" rel="noopener">Resume</a><span id="resume-github-gap"></span><a href="https://github.com/bainro/" target="_blank" rel="noopener">GitHub</a></p>
+		<h2 class="projects-title">Selected Projects</h2>
+		<p style="text-align: center !important;" id="resume-github-p"><a href="./resume.pdf" target="_blank" rel="noopener">Résumé</a><span id="resume-github-gap"></span><a href="https://github.com/bainro/" target="_blank" rel="noopener">GitHub</a></p>
 		<div class="flex-projects">
 
+			<div class="flex-project-inf" id="neural-recording">
+				<p><strong>Flexible neural recording platform</strong><br>
+				During my graduate research at UC Irvine, I developed a flexible neural recording platform that integrated thin-film probes, custom acquisition electronics, packaging and GPU-accelerated analysis. I worked from wafer fabrication and assembly through validation of three-month recordings. <a href="https://github.com/bainro/mcn_ephys">Electrophysiology analysis code</a>.</p>
+			</div>
+
+			<div class="flex-project-inf" id="real-time-robotics">
+				<p><strong>Real-time perception and robotics</strong><br>
+				For Global Formula Racing, I built real-time cone detection and geometric perception, aligned camera and LiDAR measurements, and deployed models on Jetson AGX Xavier using ONNX and TensorRT. At UC Irvine, I worked on camera-based localization and ROS multisensor navigation for Toyota HSR and Clearpath Jackal robots.</p>
+			</div>
+
 			<!-- Pairwise Learning -->
-				<div class="flex-project-inf">
+				<div class="flex-project-inf" id="pairwise-learning">
 				    <object data="./pairwise.pdf" type="application/pdf">
 				        <embed src="./pairwise.pdf" type="application/pdf"/>
 				    </object>
@@ -117,13 +158,13 @@
 				        efficiency in image regression and classification. Using a
 				        lightweight neural network trained from scratch on a single
 				        consumer GPU, we achieved state-of-the-art facial age estimation
-				        performance on UTKFace. Submitted to Machine Learning with
-				        Applications, 2026.
+				        performance on UTKFace in the reported comparison. Submitted to Machine Learning with
+				        Applications in October 2026. <a href="https://arxiv.org/abs/2610.27669">arXiv preprint</a> and <a href="https://github.com/bainro/pairwise_learning">code</a>.
 				    </p>
 				</div>
 
 				<!-- Brain MRI and Pairwise Learning -->
-				<div class="flex-project-inf">
+				<div class="flex-project-inf" id="neuroimaging">
 				    <object data="./bep.pdf" type="application/pdf">
 				        <embed src="./bep.pdf" type="application/pdf"/>
 				    </object>
@@ -134,7 +175,7 @@
 				        with systematic brain-region elimination, we investigated how to
 				        achieve accurate predictions, identify interpretable neuroanatomical
 				        features, and maintain practical computational requirements.
-				        Research preprint, 2026.
+				        <a href="https://arxiv.org/abs/2610.27668">arXiv preprint, 2026</a>.
 				    </p>
 				</div>
 			
@@ -196,35 +237,13 @@
 
 	<!--Skills Section-->
 	<div class="skill-section" id="skills">
-		<div class="skills-text">Technologies I Use (last updated 2018):</div>
-		<ul class="skills-list">
-			<li tabindex="0"><img src="./images/sass.svg" title="Sass" alt="The Sass logo" class="svg"></li>
-			<li><img src="./images/c.svg" title="C language" alt="The C language logo" class="svg"></li>
-			<li><img src="./images/c++.svg" title="C++ language" alt="The C++ language logo" class="svg"></li>
-			<li><img src="./images/java.svg" title="Java language" alt="The Java logo" class="svg"></li>
-			<li><img src="./images/psql.svg" title="PostgreSQL" alt="PostgreSQL logo" class="svg"></li>
-			<li><img src="./images/python.svg" title="Python language" alt="Python logo" class="svg"></li>
-			<li><img src="./images/jquery.svg" title="jQuery" alt="A jquery icon" class="svg"></li>
-			<li><img src="./images/photoshop.svg" title="Photoshop" alt="The Photoshop logo" class="svg"></li>
-			<li><img src="./images/node.svg" title="node.js" alt="The node.js icon" class="svg"></li>
-			<li><img src="./images/express.svg" title="express" alt="An ExpressJS icon" class="svg"></li>
-			<!--<li><img src="./images/django.svg" title="Django" alt="A Django icon" class="svg"></li>-->
-			<li><img src="./images/javascript.svg" title="JavaScript" alt="A JavaScript icon" class="svg"></li>
-			<!--<li><img src="./images/grunt.svg" title="GRUNT Task Manager" alt="The Grunt Logo with 'Grunt' written along the bottom" class="svg"></li>-->
-			<li><img src="./images/git.svg" title="Git" alt="The Git logo" class="svg"></li>
-			<li><img src="./images/socket.svg" title="Socket.io" alt="A Socket.io icon" class="svg"></li>
-			<li><img src="./images/bash.svg" title="Bourne Again SHell" alt="A BASH icon" class="svg"></li>
-			<li><img src="./images/bootstrap.svg" title="Bootstrap 3" alt="A bootstrap 3 logo" class="svg"></li>
-			<li><img src="./images/cli.svg" title="Microsoft Windows Command Line Interface" alt="An icon depicting a Microsoft Window's Command Line Interface" class="svg"></li>
-			<li tabindex="0"><img src="./images/ajax.svg" title="Asynchronous JavaScript And XML" alt="An Ajax icon" class="svg"></li>
-			<li><img src="./images/css3.svg" title="CSS3" alt="A CSS3 icon" class="svg"></li>
-			<li><img src="./images/mysql.svg" title="MySQL" alt="The MySQL logo" class="svg"></li>
-			<li><img src="./images/php.svg" title="PHP" alt="The PHP logo" class="svg"></li>
-			<li><img src="./images/rwd.svg" title="Responsive Web Design" alt="An icon representing Responsive Web Design" class="svg"></li>
-			<li><img src="./images/html5.svg" title="HTML5" alt="An HTML5 icon" class="svg"></li>
-			<li><img src="./images/windows.svg" title="Microsoft Windows OS" alt="Modern Windows Logo" class="svg"></li>
-			<li tabindex="0"><img src="./images/linux.svg" title="Linux OS" alt="An svg of the Linux Penguin that I drew a heart on while learning inkscape" class="svg"></li>
-		</ul>
+		<h2 class="skills-text">Technical Skills</h2>
+		<dl class="technical-skills">
+			<div><dt>Computer vision</dt><dd>OpenCV, camera calibration, sensor registration, stereo depth, 3D pose estimation, object detection and segmentation.</dd></div>
+			<div><dt>ML and embedded inference</dt><dd>Python, C++, CUDA, PyTorch, ONNX, TensorRT, NVIDIA Jetson and Google Coral.</dd></div>
+			<div><dt>Robotics and imaging</dt><dd>ROS, visual localization, camera and LiDAR integration, structural MRI and multi-camera behavioral tracking.</dd></div>
+			<div><dt>Scientific instrumentation</dt><dd>Electrophysiology, thin-film microfabrication, photolithography, flexible circuits, PCB design and signal acquisition.</dd></div>
+		</dl>
 	</div>
 
 	<!--Footer-->
@@ -302,11 +321,8 @@ $(document).ready(function() {
 		}
 	})();
 
-	$('.skills-list li').height($('.skills-list li').width());
-
-	//Throttled function that resizes the skills section's svg logo height to maintain a 1:1 aspect ratio
+	// Keep the landing banner arrow centered on resize.
 	_.throttle($(window).resize(function(){
-    	$('.skills-list li').height($('.skills-list li').width());
     	if($('#down-arrow').length){
     		$('#down-arrow').css("left", ($('body').width() / 2) - $('#down-arrow').width() / 2 + "px");
     	}
@@ -483,14 +499,14 @@ document.onkeydown = function(evt) {
         if (hidden) {
             $('#about').hide()
             $('.flex-projects').css('opacity', '0')
-            $('#projects > h1').hide()
+            $('.projects-title').hide()
             $('#resume-github-p').hide()
 	    $('html').css('overflow','hidden')
 	    $('#projects').css('box-shadow','none')
 	} else {
             $('#about').show()
             $('.flex-projects').css('opacity', '1')
-            $('#projects > h1').show()
+            $('.projects-title').show()
             $('#resume-github-p').show()
 	    $('html').css('overflow','scroll')
 	    $('#projects').css('box-shadow','')
